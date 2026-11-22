@@ -1,53 +1,49 @@
-# Tiny Tapeout project information
+# Tiny Tapeout project information (v4.2: second vote-count stage folded into the decision, 50 MHz)
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  title:        "Protein secondary structure WNN with on-chip Tsetlin learning"
+  author:       "Shruti Sivaraman"
+  discord:      ""      # fill in (optional)
+  description:  "600 hardwired LUTs + 15 on-chip-trainable Tsetlin LUTs predict helix/strand/coil for each protein residue from 24 profile-chemistry bits"
+  language:     "Verilog"
+  clock_hz:     50000000
 
-  # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
+  tiles: "8x2"
 
-  # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
+  # Must match the module name in src/ (keep your GitHub-username prefix)
+  top_module:  "tt_um_ShSi333_ta_wnn"
 
-  # List your project's source files here.
-  # Source files must be in ./src and you must list each source file separately, one per line.
-  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
-    - "project.v"
+    - "tt_um_ShSi333_ta_wnn.v"
+    - "ta_wnn_top.v"
+    - "hyb_wnn.v"
 
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[0]: "feature byte bit 0"
+  ui[1]: "feature byte bit 1"
+  ui[2]: "feature byte bit 2"
+  ui[3]: "feature byte bit 3"
+  ui[4]: "feature byte bit 4"
+  ui[5]: "feature byte bit 5"
+  ui[6]: "feature byte bit 6"
+  ui[7]: "feature byte bit 7"
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
+  uo[0]: "predicted class bit 0"
+  uo[1]: "predicted class bit 1"
+  uo[2]: "class valid (pulse)"
+  uo[3]: "busy"
+  uo[4]: "training update applied (pulse)"
   uo[5]: ""
   uo[6]: ""
   uo[7]: ""
 
-  # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
+  # Bidirectional pins (all used as inputs)
+  uio[0]: "byte strobe (rising edge)"
+  uio[1]: "label bit 0"
+  uio[2]: "label bit 1"
+  uio[3]: "train on this residue"
+  uio[4]: "re-initialise trainable LUTs"
   uio[5]: ""
   uio[6]: ""
   uio[7]: ""
